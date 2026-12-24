@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f1">
+<title>S5M2X 随身拍摄手册</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#202322;background:#f6f5f1;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:680px;margin:auto;padding:18px clamp(14px,4vw,26px) calc(38px + env(safe-area-inset-bottom))}
+header,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font:bold 13px Arial;letter-spacing:1px}
+header b:before{content:"";display:inline-block;background:#d22c23;width:9px;height:9px;margin-right:7px;border-radius:2px}
+header span,small,footer{color:#626762;font-size:13px;letter-spacing:0}
+h1{font-size:clamp(25px,7vw,33px);margin:17px 0 0;line-height:1.35}
+p{margin:6px 0 12px} .gear{font-size:14px;color:#60635d;margin-top:3px}
+nav,.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+nav button{background:white;border:1px solid #deded7;border-radius:12px;font-size:15px;font-weight:600;padding:9px 0 7px}
+nav b{display:block;font:700 13px/1.25 monospace;color:#72746e}
+button[aria-pressed=true]{color:white;background:#bd2c23;border-color:#bd2c23}
+button[aria-pressed=true] b{color:#fff2e9}
+article{margin:14px 0 0;background:#1c2325;color:white;border-radius:19px;overflow:hidden;box-shadow:0 5px 12px #24241312}
+.hero{position:relative;background:linear-gradient(110deg,#192329 20%,var(--sky));isolation:isolate;padding:17px 16px 21px}
+.hero svg{position:absolute;right:0;bottom:0;height:100%;max-width:55%;z-index:-1}
+.hero small{font:700 13px monospace;color:#ffdfc1}
+h2{font-size:23px;line-height:1.3;margin:4px 0 0}
+.meter{gap:0;padding:16px 0 13px;text-align:center}
+.meter div+div{border-left:1px solid #455053}
+.meter span{font-size:13px;color:#c3cdcc;display:block}
+.meter b{font:bold clamp(20px,6vw,28px)/1.45 Arial}
+#spec{padding:0 16px 15px}
+#spec .row{border-top:1px solid #394144;padding:8px 0;font-size:15px}
+#spec span{color:#b8c3c4;flex:none}
+#spec b{text-align:right;font-weight:500}
+#tip{padding:13px 15px;background:#f6e6d6;border-radius:13px;font-size:15px;margin:10px 0 20px}
+#tip b{color:#9c3d17;margin-right:8px}
+h3{font-size:19px;margin:24px 0 10px}
+details{background:white;border:1px solid #e2e1db;margin:8px 0;border-radius:13px;font-size:15px;overflow:hidden}
+summary{padding:14px;list-style:none;cursor:pointer;font-weight:bold;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:22px Arial;color:#b52720}
+details[open] summary:after{content:"−"}
+section{padding:0 15px 12px}ol{padding-left:21px;margin:0}li{margin-bottom:8px}
+li::marker,strong{color:#a32b22;font-weight:bold}
+section svg{width:100%;display:block;border-radius:12px;margin-bottom:10px}
+section p{margin:0 0 10px}a{color:#96312a;display:inline-block;padding:7px 8px 7px 0}
+footer{margin-top:25px;border-top:1px solid #dadad4;padding-top:15px}
+#top{float:right;border:1px solid #dadad4;background:white;min-height:44px;border-radius:10px;padding:0 12px;margin-left:10px}
+@media(max-width:355px){#spec .row,nav button{font-size:14px}.gear{font-size:12px}.hero svg{max-width:46%}}
+.jump{display:flex;justify-content:space-between;align-items:center;background:#252e39;color:#ffebcc;padding:11px 14px;margin:12px 0;border-radius:12px;text-decoration:none;font-weight:bold;font-size:15px}
+.jump span{font-weight:400;font-size:13px;color:#f2f1eb}
+#time{scroll-margin-top:12px}
+#time h3{margin-bottom:3px}
+#time summary{font-size:15px}
+#time summary b{flex:1}
+#time summary em{color:#616761;font:13px Arial}
+.recipe{background:#232e3b;color:white;padding:12px;border-radius:11px;margin:0 0 12px}
+.recipe b{display:block;color:#ffe0aa;font-size:17px}
+.calc{background:#efe9de;border-radius:14px;padding:14px;margin:12px 0}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;font-size:13px}
+.inputs input,.inputs select{display:block;width:100%;min-width:0;border:1px solid #c9c4bb;border-radius:8px;padding:8px 4px;height:44px;font-size:16px;margin-top:4px;background:white;color:#1c2325}
+.calc button{font-size:14px;background:white;border:none;border-radius:8px;padding:9px 10px;margin:8px 2px 4px 0}
+.calc button[aria-pressed=true]{background:#263340;color:white}
+output{display:block;font-weight:bold;margin:10px 0 2px}
+@media(max-width:360px){.jump span{font-size:12px}.jump{padding:11px 9px}.calc button{padding:9px 6px}}
+#library{scroll-margin-top:16px}#library summary{min-height:54px}
+dl{margin:0 0 12px;display:grid;grid-template-columns:5em minmax(0,1fr)}
+dt,dd{margin:0;padding:10px 0;border-top:1px solid #e8e7df}
+dt{color:#993229;font-weight:bold}
+.liblink{display:block;text-align:center;border:1px solid #deded7;background:white;font-size:14px;text-decoration:none;border-radius:10px;padding:10px;margin-bottom:12px}
+</style>
+<main>
+<header><b>LUMIX / S5M2X</b><span>机身 Ver. 2.7</span></header>
+<h1>随身拍摄手册</h1>
+<p class="gear">S 24–105mm F4　×　金贝 HD2 MAX</p>
+<a class="jump" href="#time">延时摄影 <span>烟花 · 星空 · 日出日落　↓</span></a>
+<a class="liblink" href="#library">离线手册　定时 · 合成 · 对焦 · 预设 · 规格 · 闪光</a>
+<nav aria-label="选择拍摄场景"></nav>
+<article aria-live="polite" aria-atomic="true">
+<div class="hero">
+<svg viewBox="0 0 210 105" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+<circle cx="150" cy="43" r="26" fill="#ffe2ae"/>
+<path fill="#ffffff36" d="M5 95L69 40 105 63 136 55 163 66 210 39V105H5"/>
+<path fill="#263b43" d="M0 105L82 61 109 77 145 68 160 79 210 49V105"/>
+<path fill="#1c2325" d="M0 105L55 89 105 95 163 84 210 75V105"/>
+<g id="person" fill="#111819"><circle cx="134" cy="57" r="6"/><path d="M121 94L126 67Q134 59 142 67L147 94Z"/></g>
+<path id="bolt" fill="#fff7cd" d="M186 10L172 32H181L176 48 193 25H184Z"/>
+</svg>
+<small id="mode"></small><h2 id="name"></h2></div>
+<div class="meter"><div><span>光圈</span><b id="ap"></b></div><div><span>快门 · 秒</span><b id="sh"></b></div><div><span>ISO</span><b id="iso"></b></div></div>
+<div id="spec"></div></article>
+<div id="tip"></div>
+<h3>相机怎么设</h3>
+<details><summary>第一次使用 · 机身和镜头</summary><section>
+<ol><li>镜头拨到 <b>AF</b>，手持时打开 <b>O.I.S.</b> 防抖。机身驱动转盘选单张。</li>
+<li>按 MENU/SET 进入照片菜单，选 3:2、L（24M）、RAW + FINE。想节省空间、只拍 JPEG 时选 FINE。</li>
+<li>白平衡选 AWB，测光选多点，色彩空间选 sRGB。关闭静音模式，快门类型选 MECH 机械快门，方便装灯就拍。</li>
+<li>拍人时，进入照片菜单 → 对焦 → 自动对焦检测设置 → ON。将「检测拍摄对象」设为人物，选择眼睛、脸部和身体。多人入镜时点屏幕选人。</li></ol>
+</section></details>
+<details><summary>设置并保存当前场景 <strong id="slot"></strong></summary><section id="save"></section></details>
+<details><summary>切换 C1、C2 和 C3 子模式</summary><section>
+<p>转动模式转盘到 C1 或 C2 即可调用。转到 C3 后，按 MENU/SET，在自定义模式菜单选择 C3-1 至 C3-4。</p>
+<p>找不到 C3-4 时，进入设置 → 自定义模式设置 → 自定义模式的限制数量，调到至少 4。也可以在「编辑名称」中为每组命名。</p>
+<p><strong>换场景后</strong>　核对机身对焦拨杆 S / C、驱动转盘和灯上的 TTL 补偿。机身预设无法替你转动拨杆或灯头。</p>
+</section></details>
+<h3>金贝 HD2 MAX 机顶闪光</h3>
+<details><summary>装灯与 TTL 自动测光</summary><section>
+<p>以下按标准版 HD2 MAX 机顶直连设置。若标有 MAX S（索尼专用），请先核对热靴兼容性。</p>
+<ol><li>相机和灯都关机，灯脚推入热靴到底并锁紧。先开相机，再开灯。</li>
+<li>灯上点 <b>Speedlite</b>，点左上角品牌图标选 <b>LUMIX</b>。选 TTL、Zoom AUTO、普通同步，关闭 HSS 和造型灯。</li>
+<li>相机用 M 档、单张、机械快门，关闭静音和无线闪光。菜单可选时用强制闪光、前帘同步，机身闪光补偿保持 0。</li>
+<li>先设 F4、1/160 秒、ISO 400，灯上补偿 0。等回电后试拍，再按场景调整灯上补偿。相机 M 档也能搭配 TTL 自动控制闪光量。</li></ol>
+<p>这套机身和灯的 TTL、HSS 通信需实拍确认。若只会触发，先检查品牌设置和热靴接触。</p>
+</section></details>
+<details><summary>室内跳闪 · 灯头朝哪里</summary><section>
+<svg viewBox="0 0 320 156" role="img" aria-label="光线从左侧闪光灯向上射到白色天花板，再反射到右侧人物">
+<rect width="320" height="156" fill="#20282c"/><path d="M18 28H302" stroke="white" stroke-width="3"/>
+<path fill="#ffcf7955" d="M58 105L78 30H112L65 106Z M78 30H112L270 81 224 125Z"/>
+<path d="M60 105L94 30 232 93" fill="none" stroke="#ffcf79" stroke-dasharray="5 4" stroke-width="2"/>
+<g fill="#eee"><rect x="36" y="110" width="42" height="22" rx="4"/><path d="M78 117L92 111V131L78 126Z"/><rect x="48" y="94" width="23" height="14" transform="rotate(22 59 101)"/><circle cx="247" cy="96" r="14"/><path d="M221 134Q247 88 273 134Z"/></g>
+<g fill="white" font-size="12" text-anchor="middle"><text x="160" y="19">白色天花板</text><text x="60" y="148">灯头向上</text><text x="247" y="148">人物</text></g></svg>
+<p>低矮白顶的房间，先用 C3-1，灯头向上 75°～90°。如果眼窝太暗，试着把灯头转向身旁的白墙。</p>
+<p>深色、彩色或很高的天花板会吸光或让肤色偏色。改用正面轻补光，从 TTL −0.7 EV 试起。</p>
+</section></details>
+<details><summary>户外逆光 · 什么时候开 HSS</summary><section>
+<p>先关灯拍一张，让天空和背景亮度合适，再开灯补脸。普通同步先用 1/200 秒。机身标称最高 1/250 秒，该速度下闪光指数会下降。</p>
+<p>如果 ISO 100、F4、1/200 秒仍然过亮，可收至 F5.6、F8 或更小。想保留 F4 时，可开灯上的 HSS 高速同步，先试 1/500 秒并检查照片有没有黑边。</p>
+<p>高速同步会降低有效闪光输出，建议从距离人物 1～2 米试拍。若无法同步，回到普通同步和 1/200 秒。</p>
+</section></details>
+<details><summary>现场排查 · 太暗、拖影、灯不闪</summary><section>
+<p><strong>脸太亮或太暗</strong>　灯上 TTL 补偿每次减或加 0.3 EV，机身闪光补偿保持 0。</p>
+<p><strong>脸合适，背景黑</strong>　普通同步下试着把 1/160 秒放慢到 1/80 秒，或把 ISO 400 提高到 800。</p>
+<p><strong>人物有拖影</strong>　把 1/80 秒提高到 1/160 秒，背景变暗再适量提高 ISO。</p>
+<p><strong>照片有黑边</strong>　关闭 HSS，退到 1/160 秒，检查机械快门和灯脚接触。</p>
+<p><strong>灯不闪</strong>　等回电，按灯上测试键。能闪就检查 Speedlite、LUMIX、单张、静音关闭和机械快门。关机后重新插紧灯脚。</p>
+</section></details>
+<div id="time">
+<h3>延时摄影</h3>
+<p class="gear">先选场景试拍一张，再按下方步骤启动定时拍摄。</p>
+<details open><summary><b>烟花</b><em>每 3 秒 · 200 张</em></summary><section>
+<div class="recipe"><b>M　F8　2 秒　ISO 100</b>24–50 mm · 4000 K · 曝光平滑化关</div>
+<p><strong>拍一朵烟花</strong>　用单张驱动，三脚架固定，先对准燃放点附近的远处灯光对焦，再切 MF。画面上方多留一点空间。看到升空亮线就用遥控快门曝光 2 秒，光轨太短试 3～4 秒，大片发白收至 F11。</p>
+<p><strong>拍整场变化</strong>　改为定时拍摄，2 秒曝光、3 秒间隔，约拍 10 分钟，25 帧/秒成片 8 秒。若改成 4 秒曝光，间隔也加到至少 5 秒。</p>
+<p>两张之间可能漏掉爆点。想保留每次绽放的完整动作和声音，另用普通视频录制。</p>
+</section></details>
+<details><summary><b>星空</b><em>每 12 秒 · 300 张</em></summary><section>
+<div class="recipe"><b>M　F4　10 秒　ISO 3200</b>24 mm · 3800 K · 曝光平滑化关</div>
+<p>选少灯光、月光弱的地方，加入树或山做前景。切到 MF，放大一颗亮星，转动对焦环，直到星点最小。先拍一张，放大回看四角和中心。</p>
+<p><strong>星星拖成线</strong>　缩短至 6～8 秒，必要时提高至 ISO 6400。天空泛白就先降低 ISO。变焦后重新对焦。</p>
+<p><strong>拍星空移动</strong>　约拍 1 小时，25 帧/秒成片 12 秒。若要一张有弧线的星轨照片，保留整组原片，后期用变亮模式叠加。机内合成视频不会生成星轨照片。</p>
+</section></details>
+<details><summary><b>日出</b><em>每 5 秒 · 480 张</em></summary><section>
+<div class="recipe"><b>A　F8　自动快门　ISO 100</b>24–50 mm · 5200 K · 曝光平滑化开</div>
+<p>日出前约 20 分钟开始，持续 40 分钟。先把地平线放在下方三分之一，给云层留空间。对远处山脊对焦，再切 MF。曝光补偿从 −0.7 EV 试起，观察云边能否保留颜色。</p>
+<p>天还黑时先看快门。如果接近或超过 5 秒，开拍前就改用更长间隔，或提高 ISO。太阳升起后相机会缩短曝光。不要用长焦长时间正对强烈日光。</p>
+</section></details>
+<details><summary><b>日落</b><em>每 5 秒 · 600 张</em></summary><section>
+<div class="recipe"><b>A　F8　自动快门　ISO 100</b>24–50 mm · 5600 K · 曝光平滑化开</div>
+<p>日落前约 30 分钟开始，持续 50 分钟，把落日后的晚霞也拍进去。固定白平衡保留冷暖变化。以 −0.3 至 −0.7 EV 试拍，检查云层高光。</p>
+<p>越晚快门越慢。预计拍到蓝调时刻，可在开始前改用 10 秒间隔、300 张，同样拍约 50 分钟。若曝光超过间隔，实际拍摄可能延迟。</p>
+</section></details>
+<h3>从架好相机到导出视频</h3>
+<details open><summary>① 机身操作 · 启动定时拍摄</summary><section>
+<ol><li>架稳三脚架，镜头 O.I.S. 拨到 OFF，关闭金贝闪光灯和人物检测。确认电量、卡容量和机身时钟。希望直接机内合成时选 FINE 或 RAW + FINE。</li>
+<li>右侧模式转盘按场景选 M 或 A。按 ISO 设感光度，按 WB 选 K 并设色温。先用单张试拍，对焦后切 MF，保持焦距不变。</li>
+<li>烟花、星空连拍前关闭「慢速快门降噪」（慢速曝光降噪），避免每张拍完后额外等待。长间隔可开启「镜头焦点恢复」。</li>
+<li>机顶左侧<strong>驱动模式转盘</strong>转到定时拍摄／定格动画图标。按 MENU/SET → 照片 → 其他（照片）→ 定时拍摄/动画 → 模式 → <strong>定时拍摄</strong>。</li>
+<li>打开拍摄间隔设置，填入上方场景的张数和间隔。间隔从一张开始算到下一张开始，需给曝光和写卡留时间。按场景设置「曝光平滑化」。</li>
+<li>开始时间选「2 秒后」以减少振动，或预约指定时间。半按快门退出菜单，再<strong>全按快门</strong>启动。预约也需要全按一次。观察头几张是否按时拍摄。</li></ol>
+<p>第一次建议白天先试 30 张、间隔 2 秒，约 1 分钟就能走完流程。</p>
+</section></details>
+<details><summary>② 拍完合成 MP4 · 恢复日常设置</summary><section>
+<ol><li>拍完提示创建视频时选「是」。选了「否」也可以进入回放 → 处理图像 → 定时视频，选择刚拍的照片组。</li>
+<li>录制质量选 4K 或 FHD，帧率按机身提供的选项选择，如 25 帧/秒。顺序选 NORMAL，选择「执行」。保留原片直到确认成片正常。</li>
+<li>系统频率为 24.00Hz（CINEMA）时无法机内合成。要直接出片，拍前先核对系统频率。</li>
+<li>收工后把驱动转盘拨回单张，对焦拨杆恢复 S 或 C，手持时打开镜头防抖，恢复 AWB 和原来的降噪设置。</li></ol>
+</section></details>
+<div class="calc">
+<b>延时时长计算器</b>
+<div id="samples"><button>烟花</button> <button>星空</button> <button>日出</button> <button>日落</button></div>
+<div class="inputs">
+<label>间隔（秒）<input id="gap" type="number" inputmode="numeric" min="1" value="3"></label>
+<label>照片张数<input id="frames" type="number" inputmode="numeric" min="1" value="200"></label>
+<label>帧/秒<select id="fps"><option>25</option><option>30</option><option>24</option><option>15</option><option>10</option></select></label>
+</div>
+<output id="result" aria-live="polite"></output>
+<small>拍摄预算按间隔 × 张数估算，实际以最后一张曝光完成为准。成片秒数 = 张数 ÷ 帧率。机身设置张数／间隔时，按 DISP. 也能调出计算助手。</small>
+</div>
+</div>
+<div id="library">
+<h3>离线操作手册</h3>
+<p class="gear">点开查阅 · 根据松下 S5M2X 说明书和金贝 HD2 MAX 第 34 页整理</p>
+<details id="timer"><summary>01　定时拍摄图解</summary><section>
+<p>机顶有两个转盘。先选左侧驱动方式，再选右侧曝光模式。</p>
+<svg viewBox="0 0 320 116" role="img" aria-label="机顶操作示意，左边驱动转盘选定时拍摄，右边曝光转盘选 A 或 M">
+<rect width="320" height="116" fill="#20292e"/>
+<g fill="#39434b" stroke="#82919a" stroke-dasharray="2 3" stroke-width="4"><circle cx="74" cy="46" r="33"/><circle cx="246" cy="46" r="33"/></g>
+<path fill="#ffbb76" d="M69 5h10l-5 6zM241 5h10l-5 6z"/>
+<g stroke="#ffe2bb" fill="none" stroke-width="2"><rect x="57" y="36" width="27" height="19" rx="3"/><circle cx="83" cy="52" r="10" fill="#39434b"/><path d="M83 46v6l5 2"/></g>
+<g font-size="13" fill="white" text-anchor="middle"><text x="246" y="52" font-size="17">A / M</text><text x="74" y="101">左 · 定时拍摄</text><text x="246" y="101">右 · 曝光模式</text><text x="160" y="51" fill="#c4cdd0">机顶示意</text></g></svg>
+<p><b>MENU/SET → 照片 → 其他 → 定时拍摄/动画 → 模式 → 定时拍摄</b>。开启间隔设置，选立即、延后 2 秒或预约开始。预约前校准时钟。</p>
+<div class="recipe"><b>用 DISP. 反推张数</b>拍摄 40 分钟 → 成片 20 秒 → 25 帧/秒<br>需要 500 张，平均间隔 4.8 秒。</div>
+<p>在张数和间隔画面按 DISP.，填入目标帧率、成片长度、拍摄总时长，再按 DISP. 确认并选「是」。机身会舍去不足一秒的部分。上例若取 4 秒，约 33 分钟就拍完了。想覆盖 40 分钟，可改为 5 秒、480 张。</p>
+<p><strong>红字或灰色选项</strong>　张数范围 1～9999，间隔 1 秒至 99 分 59 秒。关闭间隔后无法用助手。M 档固定 ISO 时曝光平滑化不可选，拍烟花和星空可以保持这个状态。</p>
+<p><strong>启动和暂停</strong>　半按退出菜单，全按启动。休眠时半按唤醒，拍摄中按 Q 可暂停、恢复或结束。若中途换电池，关机更换，开机后全按快门继续。要在机内合成一条视频，请把整组拍在同一张卡上。</p>
+</section></details>
+<details id="movie"><summary>02　机内合成 MP4</summary><section>
+<ol><li>拍摄结束选「是」。错过提示时，进入回放 → 处理图像 → 定时视频，选中要合成的照片组。</li>
+<li>在「录制质量」选 4K 或 FHD。按可选帧率决定播放速度。同样 300 张，25 帧/秒播放 12 秒，30 帧/秒播放 10 秒。</li>
+<li>顺序设 NORMAL 按时间播放，REVERSE 会倒放。选「执行」，生成 MP4 后回放检查是否闪烁、掉帧或失焦。</li></ol>
+<p><strong>无法创建时逐项检查</strong></p>
+<p>① 系统频率为 24.00 Hz（CINEMA）时不能机内合成。这个限制指机身系统频率。</p>
+<p>② 成片不能超过 30 分钟。实际架机拍摄几小时也可以，只看最终视频长度。</p>
+<p>③ 用 SDHC 卡做 4K，或选择 FHD，预计输出超过 4 GB 时不能生成。跨卡照片也无法在机内合成一条视频。保留原片，可在电脑上合成。</p>
+</section></details>
+<details id="af"><summary>03　松下对焦与人物选择</summary><section>
+<p>背面拨杆选 S（单次）、C（连续）或 MF（手动）。按 AF 模式键选区域。拍人时进入照片 → 对焦 → 自动对焦检测设置 → ON，再把检测对象设成人物。</p>
+<dl>
+<dt>多人合照</dt><dd>全区域 AF 下，轻触目标人物的白框，变黄表示已选中。可点想对焦的眼睛。多人前后错开时试 F5.6～F8。</dd>
+<dt>走动的人</dt><dd>拨到 C，选追踪。把框放到人物身上，保持半按。框闪红说明跟丢，松开重新瞄准。照片模式下 S 档不会连续追踪。</dd>
+<dt>人群遮挡</dt><dd>选 1-区域或 1-区域+辅助，用摇杆把框移到想拍的人身上，缩小相机搜索范围。</dd>
+<dt>风景细节</dt><dd>拨到 S，关闭检测，用 1-区域对准有纹理的山脊或建筑。选精确定点时不能用自动检测。</dd>
+<dt>星空延时</dt><dd>切 MF，放大亮星，转动对焦环至星点最小。检查试拍原图，锁定焦段后再启动。</dd>
+</dl></section></details>
+<details id="custom"><summary>04　自定义模式与备份</summary><section>
+<p><strong>保存新预设</strong>　先在 A 或 M 档调整好参数。按 MENU/SET → 设置 → 保存到自定义模式，选 C1、C2 或 C3-1 至 C3-10。确认时可按 DISP. 改名，保存会覆盖该位置。</p>
+<p><strong>现场调用</strong>　转盘直接选 C1、C2。转到 C3 后按 MENU/SET，在自定义模式菜单选子项。找不到 C3-4 时，到设置 → 自定义模式设置，把限制数量调到至少 4。</p>
+<p><strong>临时改动要保留</strong>　调整后再保存到原位置。「如何重新加载自定义模式」控制何时重新读入原设置。「选择加载详情」决定用「加载自定义模式」时带入哪些设置。</p>
+<p><strong>备份到卡</strong>　设置 → 保存/恢复相机设置 → 保存 → 新文件。需要恢复时在同一菜单选「加载」。格式化前先另存备份。切换预设仍要检查实体拨杆和灯头。</p>
+</section></details>
+<details id="bodySpecs"><summary>05　S5M2X 机身规格速查</summary><section>
+<dl>
+<dt>传感器</dt><dd>全画幅 CMOS，35.6 × 23.8 mm，约 2420 万有效像素。</dd>
+<dt>照片尺寸</dt><dd>全画幅 L 档，3:2 为 6000 × 4000，16:9 为 6000 × 3368，1:1 为 4000 × 4000。</dd>
+<dt>照片 ISO</dt><dd>常规 100～51200，扩展可到 50、102400、204800。部分模式范围不同。</dd>
+<dt>照片快门</dt><dd>机械快门 60 秒至 1/8000 秒，B 门最长约 30 分钟。电子快门 B 门最长约 60 秒。</dd>
+<dt>闪光同步</dt><dd>普通同步最高 1/250 秒（S、M 档，此时闪光指数降低）。机顶闪光建议先试机械快门 1/160 秒。</dd>
+<dt>防抖</dt><dd>机身五轴，支持 Dual I.S. 2。搭配兼容防抖镜头使用。</dd>
+<dt>存储卡</dt><dd>双 SD 卡槽，支持 UHS-I / UHS-II。长延时开拍前核对单张卡的剩余张数。</dd>
+<dt>取景显示</dt><dd>约 368 万点 OLED 取景器，3 英寸约 184 万点触摸屏。</dd>
+<dt>尺寸重量</dt><dd>约 134.3 × 102.3 × 90.1 mm。裸机约 657 g，含电池和一张卡约 740 g，未含镜头和灯。</dd>
+</dl></section></details>
+<details id="jinbei"><summary>06　金贝 HD2 MAX 屏幕操作</summary><section>
+<p>标准版安装到热靴后，点主菜单 <b>Speedlite</b>。左上角品牌选 LUMIX。此模式由连接的相机触发，短按主菜单键可退出。</p>
+<div class="recipe"><b>室内第一次试拍</b>相机 M · F4 · 1/160 秒 · ISO 400<br>灯 TTL · 0 EV · 前帘 · 自动变焦</div>
+<dl>
+<dt>M / TTL</dt><dd>点模式图标切换。TTL 自动估算闪光量，拍走动人物更方便。M 固定输出，适合灯与人物距离不变的摆拍。</dd>
+<dt>调节功率</dt><dd>手动模式下点亮功率数字，再用上下键整档调整。未选中数字时，直接点箭头按 0.1 档微调。</dd>
+<dt>同步符号</dt><dd>点按切换前帘、后帘或 HSS。日常用前帘。慢快门想让运动轨迹留在主体身后可试后帘。高速同步先用 1/500 秒检查有无黑边。</dd>
+<dt>Zoom</dt><dd>点变焦图标再用箭头选择。AO 为自动，0～5 是手动位置。这里调的是灯光覆盖范围。</dd>
+<dt>造型灯</dt><dd>OFF 关闭，PRO 让亮度随功率变化，1、2、3 是手动亮度。日常机顶闪可关。</dd>
+</dl>
+<p>灯与机身的 TTL、后帘和 HSS 通信要实拍确认。异常时先退回普通前帘，检查灯脚、品牌和机械快门。</p>
+</section></details>
+</div>
+<footer><button id="top">回到顶部 ↑</button>六份资料均为中文操作摘要，图解为示意。<br>所有内容已内置，可离线查看。</footer>
+</main>
+<script>
+const scenes=[
+['C1','风景旅行','F8','自动','AUTO','1/125','1600','24–35 mm','关闭','风景','−0.3 EV','拍山水用 24 mm 收进大场景，拍远山切到 105 mm。用摇杆把对焦框移到想拍清楚的地方。','#da875b'],
+['C2','自然人像','F4','自动','AUTO','1/250','6400','70–105 mm','关闭','自然','0 EV','半身照先试 85 mm，让人物离背景远一点。想带上旅行风景，退到 35 mm。','#8ba38c'],
+['C3-1','室内跳闪','F4','1/160','400','','','35–70 mm','TTL −0.3 EV','自然','向上 75°～90°','有白色低顶时向上跳闪。脸亮度合适但背景暗，先把 ISO 400 提到 800。','#ce875c'],
+['C3-2','户外补光','F4','1/200','100','','','50–105 mm','TTL −1.0 EV','自然','正面补光','先关灯检查天空。背景太亮就收小光圈，想保留 F4 再按下方说明试高速同步。','#779fb4'],
+['C3-3','夜景人像','F4','1/80','800','','','35–70 mm','TTL −0.7 EV','自然','室外正面补光','背景太黑先升到 ISO 1600。人走动时把快门提到 1/160 秒，减少拖影。','#755782'],
+['C3-4','自然夜景','F4','自动','AUTO','1/60','12800','24–50 mm','关闭','自然','0 EV','适合手持拍静止夜景。长焦端或拍走动的人时，提高最低快门速度，放大回看确认清晰度。','#435983']
+];
+const el=id=>document.getElementById(id), nav=document.querySelector('nav');
+scenes.forEach(([s,n],i)=>{let b=document.createElement('button');b.innerHTML='<b>'+s+'</b>'+n;b.onclick=()=>choose(i);nav.append(b)});
+function choose(i){
+ const [s,n,a,t,iso,min,max,l,f,style,x,h,c]=scenes[i],flash=!!(!min),human=i!==0&&i!==5;
+ Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ document.querySelector('.hero').style.setProperty('--sky',c);
+ el('person').style.display=human?'':'none';el('bolt').style.display=flash?'':'none';
+ el('mode').textContent=s+'  /  '+(flash?'M 手动曝光':'A 光圈优先');
+ el('name').textContent=n;el('ap').textContent=a;el('sh').textContent=t;el('iso').textContent=iso;
+ let rows=flash?[['金贝闪光灯',f],['灯头',x]]:[['最低快门',min+' 秒'],['ISO 上限',max],['曝光补偿',x]];
+ rows.push(['对焦',human?'AFC · 全区域 · 人物':'AFS · 1-区域 · 检测关'],['建议焦段',l],['照片格调',style]);
+ if(!flash)rows.push(['闪光灯',f]);
+ el('spec').innerHTML=rows.map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+ el('tip').innerHTML='<b>试拍</b>'+h;el('slot').textContent=s;
+ el('save').innerHTML='<ol><li>'+(flash?'转盘拨到 M，用前后拨轮设 '+a+'、'+t+' 秒，按 ISO 选固定 '+iso+'。灯上选 '+f+'，'+x+'。':'转盘拨到 A，转拨轮设 '+a+'。按 ISO 选 AUTO，按曝光补偿键调至 '+x+'。在照片菜单的「ISO 感光度（照片）」设上限 '+max+'，在「最低快门速度」选 '+min+' 秒。达到 ISO 上限时，快门仍可能变慢。')+'</li><li>对焦拨杆拨到 '+(human?'C，按 AF 模式键选全区域 AF，开启人物检测。':'S，按 AF 模式键选 1-区域，关闭自动对焦检测。')+'照片格调选「'+style+'」。</li><li>按 MENU/SET → 设置（扳手）→ 保存到自定义模式 → <strong>'+s+'</strong> → 是。确认前留意该位置已有设置会被覆盖。</li></ol>';
+}
+choose(0);el('top').onclick=()=>window.scrollTo(0,0)
+const examples=[[3,200],[12,300],[5,480],[5,600]];
+function calculate(){
+ const g=+el('gap').value,n=+el('frames').value,f=+el('fps').value;
+ examples.forEach(([a,b],i)=>el('samples').children[i].setAttribute('aria-pressed',g===a&&n===b));
+ const t=g*n,m=Math.floor(t/60),r=t%60;
+ el('result').textContent=g>0&&n>0&&Number.isSafeInteger(g)&&Number.isSafeInteger(n)&&Number.isSafeInteger(t)?
+ '拍摄约 '+(m?m+' 分':'')+(r?' '+r+' 秒':'')+' · 成片 '+Number((n/f).toFixed(2))+' 秒':'间隔和张数请填正整数';
+}
+examples.forEach(([a,b],i)=>el('samples').children[i].onclick=()=>{el('gap').value=a;el('frames').value=b;calculate()});
+document.querySelector('.inputs').oninput=calculate;calculate();
+</script></html>
