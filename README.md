@@ -4,9 +4,9 @@
 
 ## 打开网页
 
-**[▶ 打开 S5M2X 随身拍摄手册](https://github.com/AhmetLei/lumix/blob/main/index.html)**
+**👉 [点击打开 S5M2X 随身拍摄手册](https://ahmetlei.github.io/lumix/)**
 
-> 仓库为私有，GitHub Pages 暂不支持私有仓库（免费账号）。直接点上面的链接可在 GitHub 查看 `index.html` 源码，点击页面右上角的 **Download raw file** 下载后用浏览器打开；或克隆仓库后双击 `index.html` 即可离线浏览。
+网页由 GitHub Pages 托管，直接用浏览器打开即可；也可下载 [index.html](index.html) 离线使用。
 
 ## 目录结构
 
